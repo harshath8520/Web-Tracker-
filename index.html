@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Tools — YouTube-style Directory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <div class="yt-dot">AI</div>
+      <div>
+        <h1>AI Tools — YouTube-style Directory</h1>
+        <div class="muted">Categories with animated indicator + CRUD (localStorage)</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <input id="searchInput" placeholder="Search name, domain, or category..." />
+      </div>
+      <button id="addNewTop" class="btn primary">+ New Website</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="indicator" id="indicator" style="top:8px;height:40px"></div>
+      <h3>Categories</h3>
+      <div id="categories"></div>
+      <button id="addCategoryBtn" class="add-btn">+ Add Category</button>
+      <hr />
+      <div class="muted small">Tip: Click a category to filter. The blue bar slides to active item.</div>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <div class="muted">Showing <strong id="countNum">0</strong> items</div>
+        <div style="flex:1"></div>
+        <button id="resetData" class="btn">Reset to initial list</button>
+      </div>
+
+      <div id="gridContainer">
+        <div id="grid" class="grid"></div>
+        <div id="empty" class="empty" style="display:none">No results found.</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Add / Edit -->
+  <div id="formModal" class="form-modal" aria-hidden="true" style="display:none">
+    <div class="form-card" role="dialog" aria-modal="true">
+      <h3 id="formTitle">Add Website</h3>
+
+      <div class="form-row">
+        <input id="siteTitle" placeholder="Title (e.g., HeyGen - AI Avatars)" />
+        <input id="siteUrl" placeholder="https://example.com" />
+      </div>
+
+      <div class="form-row">
+        <div class="select-wrap" style="flex:1">
+          <select id="siteCategory"></select>
+        </div>
+        <input id="siteDomain" placeholder="Domain (auto-detected)" class="small" />
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center">
+        <input id="newCategoryInput" placeholder="Or create new category" class="inline-cat" />
+        <button id="createCatBtn" class="btn">Create</button>
+      </div>
+
+      <div class="form-row">
+        <textarea id="siteDesc" placeholder="Short description" rows="3"></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button id="cancelForm" class="btn">Cancel</button>
+        <button id="saveForm" class="btn primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
